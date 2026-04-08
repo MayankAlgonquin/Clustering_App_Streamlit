@@ -13,8 +13,8 @@
 from src.data.make_dataset import load_and_clean_data
 from src.visualization.visualize import plot_correlation_heatmap, plot_feature_importance, plot_confusion_matrix
 from src.features.build_features import create_dummy_vars
-from src.models.train_model import train_RFmodel
-from src.models.predict_model import evaluate_model
+from src.models.train_model import train_cluster
+from src.models.predict_model import evaluate_cluster
 
 import os
 import os
@@ -24,18 +24,14 @@ os.makedirs('models', exist_ok=True)
 
 
 if __name__ == "__main__":
-    # Load and preprocess the data
-    data_path = "/Users/mayankarora/Documents/BISI /Term 2/Loan App Final/Real_Estate_Streamlit-main/data/raw/credit.csv"
-    df =  load_and_clean_data(data_path)
+    # Load data
+    data_path = "/Users/mayankarora/Documents/BISI /Term 2/Clustering App Final/data/raw/mall_customers.csv"
+    df = load_and_clean_data(data_path)
+    
+    model, X, labels = train_cluster(df)
 
-    # Create dummy variables and separate features and target
-    X, y = create_dummy_vars(df)
+    # Evaluate clustering
+    sil_score, inertia = evaluate_cluster(model, X, labels)
 
-    # Train the logistic regression model
-    model, X_test_scaled, y_test = train_RFmodel(X, y)
-
-    # Evaluate the model
-    plot_feature_importance(model, X)
-    metrics = evaluate_model(model, X_test_scaled, y_test)
-
-    print(metrics)
+    print(f"Silhouette Score: {sil_score}")
+    print(f"Inertia: {inertia}")
