@@ -25,18 +25,33 @@ logger = logging.getLogger(__name__)
 
 
 if __name__ == "__main__":
-    # Load data
-    data_path = "/Users/mayankarora/Documents/BISI /Term 2/Clustering App Final/data/raw/mall_customers.csv"
     
-    #Clean data
-    df = load_and_clean_data(data_path)
-    
+    try:
+        # Load data
+        data_path = "/Users/mayankarora/Documents/BISI /Term 2/Clustering App Final/data/raw/mall_customers.csv"
+        df = load_and_clean_data(data_path)
+        logger.info("Data loaded successfully")
+    except FileNotFoundError:
+        logger.error("File not found. Please enter a valid file.")
+        
+    except Exception as e:
+        logger.exception(f"Error while loading data: {e}")
+
     #Trains model
-    model, X, labels = train_cluster(df)
+    try:
+        model, X, labels = train_cluster(df)
+        logger.info("Model trained successfully")
+    except Exception as e:
+        logger.exception(f"Error during model training: {e}")
 
     # Evaluate clustering
-    sil_score, inertia = evaluate_cluster(model, X, labels)
-    plot_feature_importance(model, X)
+    try:
+        sil_score, inertia = evaluate_cluster(model, X, labels)
+        plot_feature_importance(model, X)
+        logger.info("Model evaluated successfully")
+    except Exception as e:
+        logger.exception(f"Error during evaluation: {e}")
+        
     #Prints evaluation statistics
     print(f"Silhouette Score: {sil_score}")
     print(f"Inertia: {inertia}")
