@@ -7,6 +7,8 @@ import numpy as np
 
 import logging
 import os
+import random
+
 
 #Implementing logger to track streamlit functions
 logging.basicConfig(
@@ -31,11 +33,21 @@ try:
 except Exception as e:
     st.error(f"Model loading failed: {e}")
     st.stop()
-
+    
+fun_facts = [
+    "Younger customers (18–35) tend to have higher spending scores!",
+    "High income doesn’t always mean high spending — behavior matters more.",
+    "Some of the biggest spenders actually have mid-range incomes.",
+    "Spending score is often influenced by lifestyle, not just salary.",
+    "Businesses use this data to group customers into target segments."
+]
+random_fact = "Fun Fact: " + random.choice(fun_facts)
+st.info(random_fact)
 # Inputs for the form
 age = st.number_input("Age", min_value=0, value=30)
 income = st.number_input("Annual Income", min_value=0.0, value=50.0)
 score = st.number_input("Spending Score", min_value=0.0, value=50.0)
+
 
 # Predict button
 if st.button("Predict Cluster"):
@@ -58,5 +70,10 @@ if st.button("Predict Cluster"):
     st.success(f"Predicted Cluster: {cluster}")
     # st.info(cluster_labels.get(cluster, "Customer Segment"))
     
-    #Appends image in the webpage
-    st.image("feature_importance.png")
+#Appends image in the webpage
+st.image("feature_importance.png")
+st.image("clusters.png")
+
+linked = "Like my app? Find me on LinkedIn at https://www.linkedin.com/in/mayannkarora/"
+
+st.info(linked)

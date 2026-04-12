@@ -3,6 +3,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.metrics import accuracy_score, confusion_matrix
 import numpy as np
+from sklearn.decomposition import PCA
 
 #Importing relevant libraries for visualization.
 
@@ -66,3 +67,40 @@ def plot_confusion_matrix(y_true, y_pred, classes, normalize=False, title='Confu
     plt.ylabel('Actual', fontsize=12)
     plt.title(title, fontsize=16)
     plt.show()
+    
+# Visualizes cluster PCAs
+def plot_clusters(model, X):
+    
+    
+ 
+
+    # Convert df to array
+    X_values = X.values if hasattr(X, "values") else X
+
+    # Reduce to 2D
+    pca = PCA(n_components=2)
+    X_pca = pca.fit_transform(X_values)
+
+    # Transform centroids
+    centroids_pca = pca.transform(model.cluster_centers_)
+
+    # Plot
+    fig, ax = plt.subplots()
+
+    scatter = ax.scatter(X_pca[:, 0], X_pca[:, 1], c=model.labels_)
+    ax.scatter(
+        centroids_pca[:, 0],
+        centroids_pca[:, 1],
+        marker='X',
+        s=200
+    )
+    
+    legend1 = ax.legend(*scatter.legend_elements(), title="Clusters")
+    ax.add_artist(legend1)
+
+    ax.set_title("Cluster Visualization (PCA)")
+    ax.set_xlabel("PCA 1")
+    ax.set_ylabel("PCA 2")
+
+    plt.tight_layout()
+    fig.savefig("clusters.png")

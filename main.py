@@ -6,6 +6,7 @@ from src.visualization.visualize import plot_correlation_heatmap, plot_feature_i
 from src.features.build_features import create_dummy_vars
 from src.models.train_model import train_cluster
 from src.models.predict_model import evaluate_cluster
+from src.visualization.visualize import plot_clusters
 import logging
 import os
 
@@ -48,6 +49,7 @@ if __name__ == "__main__":
     try:
         sil_score, inertia = evaluate_cluster(model, X, labels)
         plot_feature_importance(model, X)
+        plot_clusters(model, X)
         logger.info("Model evaluated successfully")
     except Exception as e:
         logger.exception(f"Error during evaluation: {e}")
