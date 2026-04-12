@@ -1,25 +1,26 @@
-# credit_eligibility
+# Clustering app
 This app has been built using Streamlit and deployed with Streamlit community cloud
 
-https://credit-eligibility-app.streamlit.app/
+https://clusteringappappgit-4n84jnwqgqcnrz9ttddcdt.streamlit.app
 
-This application predicts whether someone is eligible for a loan based on inputs derived from the German Credit Risk dataset. The model aims to help users assess loan eligibility by leveraging machine learning predictions.
+This application predicts a user's cluster based on their annual income, 
+spending score, and age.
+
 
 ## Features
 - User-friendly interface powered by Streamlit.
-- Input form to enter details such as credit history, loan amount, income, and other relevant factors.
-- Real-time prediction of loan eligibility based on the trained model.
+- Input form to enter details such as annual income, spending score, and age.
+- Provides information about the cluster based on individual factors.
 - Accessible via Streamlit Community Cloud.
 
 ## Dataset
-The application includes features like:
+The mall dataset includes features like:
+
+- Gender
 - Age
-- Job
-- Housing status
-- Credit amount
-- Duration of credit
-- Purpose of loan
-- And other factors influencing credit risk.
+- Annual Income
+- Spending Score
+
 
 ## Technologies Used
 - **Streamlit**: For building the web application.
